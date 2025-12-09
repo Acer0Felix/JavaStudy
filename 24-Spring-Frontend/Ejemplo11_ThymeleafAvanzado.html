@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thymeleaf Avanzado</title>
+    <style>
+        .activo { color: green; }
+        .inactivo { color: red; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Thymeleaf Avanzado</h1>
+    
+    <!-- Layout con fragmentos -->
+    <div th:replace="fragments/header :: header">Header</div>
+    
+    <!-- Expresiones complejas -->
+    <p th:text="${usuario.nombre != null ? usuario.nombre : 'Sin nombre'}">Nombre</p>
+    
+    <!-- Iteración con estado -->
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Estado</th>
+        </tr>
+        <tr th:each="producto, iterStat : ${productos}" 
+            th:class="${iterStat.odd} ? 'odd' : 'even'">
+            <td th:text="${iterStat.count}">1</td>
+            <td th:text="${producto.nombre}">Producto</td>
+            <td th:text="${#numbers.formatDecimal(producto.precio, 0, 2)}">0.00</td>
+            <td>
+                <span th:class="${producto.stock > 0} ? 'activo' : 'inactivo'"
+                      th:text="${producto.stock > 0} ? 'Disponible' : 'Agotado'">
+                    Estado
+                </span>
+            </td>
+        </tr>
+    </table>
+    
+    <!-- Fechas -->
+    <p th:text="${#dates.format(fecha, 'dd/MM/yyyy HH:mm')}">Fecha</p>
+    
+    <!-- Strings -->
+    <p th:text="${#strings.toUpperCase(nombre)}">Nombre</p>
+    <p th:text="${#strings.isEmpty(texto) ? 'Vacío' : texto}">Texto</p>
+    
+    <!-- URLs con parámetros -->
+    <a th:href="@{/productos/{id}/editar(id=${producto.id})}">Editar</a>
+    
+    <!-- Formularios avanzados -->
+    <form th:action="@{/productos}" th:object="${producto}" method="post">
+        <input type="text" th:field="*{nombre}" />
+        <span th:if="${#fields.hasErrors('nombre')}" 
+              th:errors="*{nombre}">Error</span>
+        
+        <input type="number" th:field="*{precio}" step="0.01" />
+        <span th:if="${#fields.hasErrors('precio')}" 
+              th:errors="*{precio}">Error</span>
+        
+        <button type="submit">Guardar</button>
+    </form>
+    
+    <!-- Fragmentos -->
+    <div th:replace="fragments/footer :: footer">Footer</div>
+</body>
+</html>
+
+

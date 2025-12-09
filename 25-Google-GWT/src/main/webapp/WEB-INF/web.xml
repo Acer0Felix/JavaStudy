@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+    <display-name>GWT Ejemplos</display-name>
+
+    <!-- Default page to serve -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+        <welcome-file>Ejemplo01_HolaMundo.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- Servlets para RPC (si se usan) -->
+    <!-- 
+    <servlet>
+        <servlet-name>greetingService</servlet-name>
+        <servlet-class>com.ejemplo.gwt.server.GreetingServiceImpl</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>greetingService</servlet-name>
+        <url-pattern>/ejemplogwt/greet</url-pattern>
+    </servlet-mapping>
+    -->
+</web-app>
+

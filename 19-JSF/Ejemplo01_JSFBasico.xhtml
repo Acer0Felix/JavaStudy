@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+<head>
+    <title>JSF Básico</title>
+</head>
+<body>
+    <h:form>
+        <h1>Mi Primera Página JSF</h1>
+        
+        <h:outputText value="Bienvenido a JSF" />
+        
+        <h:inputText value="#{usuarioBean.nombre}" />
+        <h:commandButton value="Enviar" action="#{usuarioBean.saludar}" />
+        
+        <h:outputText value="#{usuarioBean.mensaje}" />
+    </h:form>
+</body>
+</html>
+
+

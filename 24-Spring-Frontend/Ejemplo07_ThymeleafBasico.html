@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thymeleaf Básico</title>
+</head>
+<body>
+    <h1>Ejemplo de Thymeleaf</h1>
+    
+    <!-- Mostrar variable -->
+    <p th:text="${mensaje}">Mensaje por defecto</p>
+    
+    <!-- Expresiones -->
+    <p>Usuario: <span th:text="${usuario.nombre}">Nombre</span></p>
+    <p>Email: <span th:text="${usuario.email}">Email</span></p>
+    
+    <!-- Condicionales -->
+    <div th:if="${usuario.activo}">
+        <p>Usuario activo</p>
+    </div>
+    <div th:unless="${usuario.activo}">
+        <p>Usuario inactivo</p>
+    </div>
+    
+    <!-- Iteración -->
+    <ul>
+        <li th:each="item : ${items}" th:text="${item}">Item</li>
+    </ul>
+    
+    <!-- Enlaces -->
+    <a th:href="@{/usuarios/{id}(id=${usuario.id})}">Ver perfil</a>
+    
+    <!-- Formularios -->
+    <form th:action="@{/usuario/guardar}" method="post">
+        <input type="text" th:field="*{nombre}" />
+        <input type="email" th:field="*{email}" />
+        <button type="submit">Guardar</button>
+    </form>
+</body>
+</html>
+
+
